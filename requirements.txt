@@ -1,0 +1,58 @@
+# ── Core Framework ──────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+gunicorn==22.0.0
+python-multipart==0.0.9          # File uploads
+
+# ── Config ──────────────────────────────────────────────────
+pydantic==2.7.1
+pydantic-settings==2.3.0
+python-dotenv==1.0.1
+
+# ── LLM Providers ───────────────────────────────────────────
+openai==1.35.0
+anthropic==0.29.0
+google-generativeai==0.7.0
+cohere==5.5.8
+
+# ── Vector Database ─────────────────────────────────────────
+qdrant-client==1.10.1
+
+# ── Embeddings ──────────────────────────────────────────────
+sentence-transformers==3.0.1     # Local embeddings + cross-encoder reranking
+tiktoken==0.7.0                  # Token counting
+
+# ── Database ────────────────────────────────────────────────
+sqlalchemy[asyncio]==2.0.31
+asyncpg==0.29.0                  # Async Postgres driver
+alembic==1.13.2
+psycopg2-binary==2.9.9           # Alembic migrations (sync)
+
+# ── Cache + Queue ───────────────────────────────────────────
+redis[asyncio]==5.0.7
+celery[redis]==5.4.0
+flower==2.0.1                    # Celery monitoring UI
+
+# ── Document Parsing ────────────────────────────────────────
+pypdf==4.3.0
+python-docx==1.1.2
+unstructured[pdf,docx]==0.14.10
+langchain-text-splitters==0.2.2  # Recursive character splitter
+
+# ── Auth ────────────────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# ── HTTP Client ─────────────────────────────────────────────
+httpx==0.27.0
+
+# ── Observability ───────────────────────────────────────────
+opentelemetry-sdk==1.25.0
+opentelemetry-instrumentation-fastapi==0.46b0
+opentelemetry-instrumentation-httpx==0.46b0
+opentelemetry-exporter-otlp==1.25.0
+prometheus-client==0.20.0
+opentelemetry-exporter-prometheus==0.46b0
+
+# ── Ranking ─────────────────────────────────────────────────
+rank-bm25==0.2.2                 # BM25 sparse retrieval
