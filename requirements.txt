@@ -56,3 +56,4 @@ opentelemetry-exporter-prometheus==0.46b0
 
 # ── Ranking ─────────────────────────────────────────────────
 rank-bm25==0.2.2                 # BM25 sparse retrieval
+datetime==6.0

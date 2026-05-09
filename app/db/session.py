@@ -1,16 +1,51 @@
+from collections.abc import AsyncGenerator
+
 from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_sessionmaker,
     create_async_engine,
-    async_sessionmaker
 )
+from sqlalchemy.orm import DeclarativeBase
 
 from app.config import settings
 
 engine = create_async_engine(
-    url=settings.DATABASE_URL,
-    echo=True
+    settings.DATABASE_URL,
+    echo=settings.is_development,
+    pool_pre_ping=True,
+    pool_size=10,
+    max_overflow=20,
 )
 
 AsyncSessionLocal = async_sessionmaker(
-    engine,
-    expire_on_commit=True
+    bind=engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+    autocommit=False,
+    autoflush=False,
 )
+
+
+class Base(DeclarativeBase):
+    pass
+
+async def get_db() -> AsyncGenerator[AsyncSession, None]:
+    """
+    Yields an async DB session per request.
+    Session is committed on success, rolled back on exception.
+    Always closed in the finally block.
+
+    Usage:
+        @router.get("/")
+        async def handler(db: AsyncSession = Depends(get_db)):
+            ...
+    """
+    async with AsyncSessionLocal() as session:
+        try:
+            yield session
+            await session.commit()
+        except Exception:
+            await session.rollback()
+            raise
+        finally:
+            await session.close()
