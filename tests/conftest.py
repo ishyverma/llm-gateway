@@ -11,7 +11,7 @@ from app.db.session import Base
 from app.models import APIKey, Org, User
 
 TEST_DATABASE_URL = (
-    "postgresql+asyncpg://postgres:mysecretpassword@localhost:5432/llm_gateway_test"
+    "postgresql+asyncpg://postgres:mysecretpassword@localhost:5432/postgres"
 )
 
 

@@ -8,5 +8,6 @@ Base.metadata.create_all / compare_metadata.
 from app.models.user import User
 from app.models.org import Org
 from app.models.api_key import APIKey
+from app.models.request_log import RequestLog
 
-__all__ = ["Org", "User", "APIKey"]
+__all__ = ["Org", "User", "APIKey", "RequestLog"]
